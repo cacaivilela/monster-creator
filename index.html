@@ -4,10 +4,56 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Monster Creator</title>
+    <meta name="description" content="Monster Creator: crie, evolua e batalhe com seus próprios monstros. Jogue online e de graça!" />
+    <meta name="author" content="Caio Henrique Barros Vilela" />
     <link rel="stylesheet" href="/src/style.css" />
+    <!-- App instalável (PWA) -->
+    <link rel="manifest" href="/monster-creator/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/monster-creator/icon-192.png" />
+    <link rel="apple-touch-icon" href="/monster-creator/icon-192.png" />
+    <meta name="theme-color" content="#3b1175" />
   </head>
   <body>
     <canvas id="game"></canvas>
+
+    <!-- Botão de instalar o app (aparece só quando o navegador permite instalar) -->
+    <button id="install-app" type="button" hidden>⬇ INSTALAR APP</button>
+
     <script type="module" src="/src/main.js"></script>
+    <script>
+      // Registro do service worker (faz o jogo funcionar offline depois de instalado)
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('/monster-creator/sw.js', { scope: '/monster-creator/' })
+            .catch(() => {});
+        });
+      }
+
+      // Captura o evento de instalação e mostra o botão "INSTALAR APP"
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById('install-app');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn) installBtn.hidden = false;
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          try { await deferredInstallPrompt.userChoice; } catch (err) {}
+          deferredInstallPrompt = null;
+          installBtn.hidden = true;
+        });
+      }
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installBtn) installBtn.hidden = true;
+      });
+    </script>
   </body>
 </html>

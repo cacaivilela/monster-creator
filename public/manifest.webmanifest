@@ -1,0 +1,14 @@
+{
+  "name": "Monster Creator",
+  "short_name": "Monster Creator",
+  "description": "Crie, evolua e batalhe com seus próprios monstros. Feito por Caio Henrique Barros Vilela.",
+  "start_url": "/monster-creator/",
+  "scope": "/monster-creator/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#3b1175",
+  "icons": [
+    { "src": "/monster-creator/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/monster-creator/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
