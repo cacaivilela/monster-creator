@@ -223,7 +223,8 @@ function activeProfileName() {
   return p ? (p.name || "") : "";
 }
 function isBossCreatorProfile() {
-  return activeProfileName().trim().toLowerCase() === "caio";
+  // VIP removido: nenhum perfil é VIP, todos os perfis são iguais.
+  return false;
 }
 function findCaioProfileId() {
   const p = loadProfiles().find((x) => (x.name || "").trim().toLowerCase() === "caio");
@@ -6410,17 +6411,8 @@ function renderProfiles() {
     activeProfileId = prevId;
     addButton("Entrar", x + 16, y + cardH - 40, 120, 32,
       () => {
-        if ((p.name || "").trim().toLowerCase() === "caio") {
-          caioQuizPendingId = p.id;
-          caioQuizIdx = 0;
-          caioQuizWrong = 0;
-          caioQuizFeedback = "";
-          caioQuizDynamicBossesQ = buildBossesQuizQuestion(p.id);
-          scene = "caio-quiz";
-        } else {
-          activateProfile(p.id);
-          scene = "menu";
-        }
+        activateProfile(p.id);
+        scene = "menu";
       }, "#4aa8ff", "#000");
     addButton("Excluir", x + cardW - 100, y + cardH - 40, 84, 32, () => {
       if (confirm(`Excluir perfil "${p.name}" e todos os dados?`)) {
